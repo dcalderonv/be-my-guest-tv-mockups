@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The CUT Hotel</title>
+  <style>
+    :root {
+      --bg-deep: #07131a;
+      --bg-mid: #102632;
+      --panel: rgba(7, 19, 26, 0.62);
+      --panel-strong: rgba(7, 19, 26, 0.82);
+      --gold: #f7d58d;
+      --gold-soft: #ffe9bb;
+      --teal: #74e6de;
+      --ice: #ebf7ff;
+      --muted: rgba(235, 247, 255, 0.74);
+      --border: rgba(255, 255, 255, 0.14);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top left, rgba(116, 230, 222, 0.2), transparent 28%),
+        radial-gradient(circle at top right, rgba(247, 213, 141, 0.18), transparent 24%),
+        linear-gradient(135deg, var(--bg-deep), var(--bg-mid) 45%, #1b4250 100%);
+      color: var(--ice);
+      overflow: hidden;
+    }
+
+    body {
+      position: relative;
+    }
+
+    .screen {
+      position: relative;
+      min-height: 100vh;
+      padding: 48px 52px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      isolation: isolate;
+    }
+
+    .bg-layer,
+    .bg-layer::before,
+    .bg-layer::after {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+    }
+
+    .bg-layer {
+      z-index: -3;
+      overflow: hidden;
+    }
+
+    .bg-layer::before {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.22) 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 40%, rgba(255, 255, 255, 0.18) 0 2px, transparent 3px),
+        radial-gradient(circle at 35% 80%, rgba(255, 255, 255, 0.16) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 70%, rgba(255, 255, 255, 0.12) 0 2px, transparent 3px);
+      background-size: 24% 24%;
+      opacity: 0.9;
+      animation: twinkle 18s linear infinite;
+    }
+
+    .bg-layer::after {
+      inset: -12%;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(116, 230, 222, 0.28), transparent 22%),
+        radial-gradient(circle at 82% 18%, rgba(247, 213, 141, 0.32), transparent 20%),
+        radial-gradient(circle at 75% 78%, rgba(73, 169, 255, 0.2), transparent 24%);
+      filter: blur(10px);
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .curtain {
+      position: absolute;
+      inset: -12% -10%;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 10% 30%, rgba(255, 211, 120, 0.2), transparent 18%),
+        radial-gradient(circle at 40% 10%, rgba(82, 220, 210, 0.18), transparent 16%),
+        radial-gradient(circle at 75% 24%, rgba(255, 255, 255, 0.08), transparent 10%),
+        radial-gradient(circle at 80% 70%, rgba(109, 187, 255, 0.15), transparent 17%);
+      filter: blur(34px);
+      animation: sway 14s ease-in-out infinite;
+      opacity: 0.95;
+    }
+
+    .curtain.two {
+      animation-duration: 18s;
+      animation-direction: alternate-reverse;
+      mix-blend-mode: screen;
+      opacity: 0.8;
+    }
+
+    .grid-glow {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 45vh;
+      z-index: -1;
+      background:
+        linear-gradient(to top, rgba(255, 255, 255, 0.08), transparent 55%),
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: auto, 100% 42px, 42px 100%;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 85%);
+      opacity: 0.28;
+      transform: perspective(900px) rotateX(70deg) scale(1.2);
+      transform-origin: bottom center;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, var(--gold-soft), var(--gold) 58%, #a56b12 100%);
+      color: #102632;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 0 20px rgba(247, 213, 141, 0.45);
+    }
+
+    .time-pill {
+      min-width: 220px;
+      text-align: right;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .time-pill .label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .time-pill .time {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+      gap: 32px;
+      align-items: center;
+      margin: 32px 0 20px;
+    }
+
+    .hero-card,
+    .highlights {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-card {
+      padding: 38px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(120deg, transparent 15%, rgba(255, 255, 255, 0.14) 50%, transparent 85%);
+      transform: translateX(-130%);
+      animation: sweep 8s ease-in-out infinite;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.26em;
+      font-size: 0.74rem;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow::before {
+      width: 42px;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      line-height: 0.94;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+    }
+
+    .guest {
+      color: var(--gold-soft);
+      text-shadow: 0 0 30px rgba(247, 213, 141, 0.18);
+    }
+
+    .hero-copy {
+      max-width: 60ch;
+      margin: 18px 0 28px;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .meta-pill {
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      min-width: 170px;
+    }
+
+    .meta-pill .meta-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 6px;
+    }
+
+    .meta-pill strong {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .highlights {
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .feature {
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: var(--panel-strong);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature::after {
+      position: absolute;
+      inset: auto -15% -55% auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      content: "";
+      background: radial-gradient(circle, rgba(247, 213, 141, 0.22), transparent 70%);
+    }
+
+    .feature .title {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.72rem;
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+
+    .feature span {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .carousel-shell {
+      margin-top: 24px;
+      padding: 24px;
+      border-radius: 30px;
+      background: rgba(3, 12, 17, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .carousel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .carousel-title {
+      font-size: 1.15rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+
+    .carousel-subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-top: 6px;
+    }
+
+    .carousel-controls {
+      display: inline-flex;
+      gap: 10px;
+    }
+
+    .carousel-btn {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--ice);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .carousel-btn:hover,
+    .carousel-btn:focus-visible {
+      transform: translateY(-2px);
+      background: rgba(247, 213, 141, 0.18);
+      outline: none;
+    }
+
+    .carousel-track-wrap {
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 18px;
+      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .card {
+      min-width: calc((100% - 36px) / 3);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+      transform: translateY(0);
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(247, 213, 141, 0.42);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: #17303c;
+    }
+
+    .card-body {
+      padding: 18px 18px 20px;
+      display: grid;
+      gap: 10px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.16));
+    }
+
+    .card-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+
+    .card-title {
+      font-size: 1.28rem;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .card-copy {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      min-height: 3.1em;
+    }
+
+    .card-price {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(247, 213, 141, 0.12);
+      color: var(--gold-soft);
+      border: 1px solid rgba(247, 213, 141, 0.18);
+      font-size: 0.92rem;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.22);
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .dot.active {
+      transform: scale(1.15);
+      background: var(--gold);
+      box-shadow: 0 0 16px rgba(247, 213, 141, 0.45);
+    }
+
+    @media (max-width: 1100px) {
+      .screen {
+        padding: 34px 24px 26px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-width: calc((100% - 18px) / 2);
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        overflow: auto;
+      }
+
+      .screen {
+        min-height: auto;
+        gap: 24px;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .time-pill {
+        text-align: left;
+      }
+
+      .hero-card,
+      .highlights,
+      .carousel-shell {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .card {
+        min-width: 100%;
+      }
+
+      .carousel-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @keyframes twinkle {
+      0% { transform: translateY(0); opacity: 0.75; }
+      50% { opacity: 1; }
+      100% { transform: translateY(18px); opacity: 0.75; }
+    }
+
+    @keyframes drift {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); }
+      to { transform: translate3d(2%, 2%, 0) scale(1.08); }
+    }
+
+    @keyframes sway {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(2deg) scale(1.04); }
+      100% { transform: rotate(-2deg) scale(1); }
+    }
+
+    @keyframes sweep {
+      0% { transform: translateX(-130%); }
+      38% { transform: translateX(150%); }
+      100% { transform: translateX(150%); }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <div class="bg-layer"></div>
+    <div class="curtain"></div>
+    <div class="curtain two"></div>
+    <div class="grid-glow"></div>
+
+    <header class="header">
+      <div class="brand" aria-label="Hotel brand">
+        <div class="brand-mark">H</div>
+        <div>The CUT Hotel</div>
+      </div>
+
+      <div class="time-pill">
+        <span class="label">Local Time</span>
+        <div class="time" id="clock">08:48 PM</div>
+      </div>
+    </header>
+
+    <main class="hero">
+      <section class="hero-card">
+        <div class="eyebrow">Welcome Aboard</div>
+        <h1>
+          Room <span class="guest">1208</span><br>
+          prepared for <span class="guest">Isabella Marlowe</span>
+        </h1>
+        <p class="hero-copy">
+          Your suite is ready. Unwind, explore the city, and enjoy a curated collection of private tours,
+          chef-crafted dining, and bespoke experiences prepared for your stay.
+        </p>
+        <div class="meta-row">
+          <div class="meta-pill">
+            <span class="meta-label">Check-In</span>
+            <strong>April 9, 2026</strong>
+          </div>
+          <div class="meta-pill">
+            <span class="meta-label">Concierge</span>
+            <strong>Dial 0 Anytime</strong>
+          </div>
+          <div class="meta-pill">
+            <span class="meta-label">Wi-Fi</span>
+            <strong>Aurelia Guest</strong>
+          </div>
+        </div>
+      </section>
+
+      <aside class="highlights" aria-label="Hotel highlights">
+        <div class="feature">
+          <span class="title">Tonight</span>
+          <strong>Sunset rooftop jazz and champagne</strong>
+          <span>Reserved lounge seating is available from 7:30 PM with panoramic skyline views.</span>
+        </div>
+        <div class="feature">
+          <span class="title">Spa Ritual</span>
+          <strong>Complimentary welcome treatment</strong>
+          <span>Enjoy a 20-minute aromatherapy reset with any 60-minute spa booking during your stay.</span>
+        </div>
+        <div class="feature">
+          <span class="title">Private Driver</span>
+          <strong>Curated city transfer service</strong>
+          <span>Luxury airport pickup and guided evening rides can be arranged directly from the front desk.</span>
+        </div>
+      </aside>
+    </main>
+
+    <section class="carousel-shell" aria-label="Tours and offers">
+      <div class="carousel-top">
+        <div>
+          <div class="carousel-title">Tours & Offers</div>
+          <div class="carousel-subtitle">Swipe through signature experiences curated for your room.</div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="prevBtn" aria-label="Previous slide">&#10094;</button>
+          <button class="carousel-btn" id="nextBtn" aria-label="Next slide">&#10095;</button>
+        </div>
+      </div>
+
+      <div class="carousel-track-wrap">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+
+      <div class="carousel-dots" id="carouselDots" aria-label="Carousel pagination"></div>
+    </section>
+  </div>
+
+  <script>
+    const experiences = [
+      {
+        kicker: "Signature Tour",
+        title: "Helicopter Coastline Escape",
+        copy: "A champagne flight above cliffs, marina lights, and the old quarter with private transfer included.",
+        price: "From $420 per guest",
+        image: svgImage({
+          skyTop: "#f4b66a",
+          skyBottom: "#4d80db",
+          accent: "#f7e0a4",
+          title: "Coastline",
+          scene: "helicopter"
+        })
+      },
+      {
+        kicker: "Chef's Table",
+        title: "Moonlit Garden Dinner",
+        copy: "Seven tasting courses beneath lanterns and jasmine with wine pairing from the reserve cellar.",
+        price: "Reserve for $185",
+        image: svgImage({
+          skyTop: "#17263f",
+          skyBottom: "#31566e",
+          accent: "#ffe39c",
+          title: "Garden Dinner",
+          scene: "dinner"
+        })
+      },
+      {
+        kicker: "Wellness",
+        title: "Clifftop Sunrise Yoga",
+        copy: "Private mat placement, infused breakfast, and oceanfront breathwork guided by our resident coach.",
+        price: "Included with spa package",
+        image: svgImage({
+          skyTop: "#ffcfac",
+          skyBottom: "#70c2d7",
+          accent: "#fff5cc",
+          title: "Sunrise Yoga",
+          scene: "yoga"
+        })
+      },
+      {
+        kicker: "City Discovery",
+        title: "Golden Hour Old Town Drive",
+        copy: "A chauffeured convertible route through plazas, galleries, and hidden dessert stops at sunset.",
+        price: "Special offer $140",
+        image: svgImage({
+          skyTop: "#ffcf86",
+          skyBottom: "#7a4a72",
+          accent: "#ffd78d",
+          title: "Old Town",
+          scene: "city"
+        })
+      },
+      {
+        kicker: "Adventure",
+        title: "Private Reef & Island Cruise",
+        copy: "Set sail with a gourmet picnic, snorkel guide, and a secluded beach landing for two.",
+        price: "Book for $260",
+        image: svgImage({
+          skyTop: "#1c6f8f",
+          skyBottom: "#0f3141",
+          accent: "#98f1ff",
+          title: "Island Cruise",
+          scene: "boat"
+        })
+      }
+    ];
+
+    function svgImage(config) {
+      const scenes = {
+        helicopter: `
+          <path d="M168 108h74" stroke="${config.accent}" stroke-width="5" stroke-linecap="round"/>
+          <rect x="196" y="112" width="68" height="18" rx="8" fill="#102632"/>
+          <path d="M220 130l-16 18h44l-14-18z" fill="#1f4454"/>
+          <path d="M206 132l-24 16" stroke="${config.accent}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M250 132l26 14" stroke="${config.accent}" stroke-width="5" stroke-linecap="round"/>
+        `,
+        dinner: `
+          <rect x="140" y="126" width="130" height="10" rx="5" fill="#5d4633"/>
+          <rect x="195" y="136" width="20" height="38" rx="8" fill="#5d4633"/>
+          <circle cx="182" cy="118" r="10" fill="#fff4ca"/>
+          <circle cx="228" cy="118" r="10" fill="#fff4ca"/>
+          <path d="M206 96v24" stroke="${config.accent}" stroke-width="4" stroke-linecap="round"/>
+          <path d="M200 102c0-7 12-7 12 0" stroke="${config.accent}" stroke-width="3" fill="none"/>
+        `,
+        yoga: `
+          <circle cx="210" cy="102" r="14" fill="${config.accent}"/>
+          <path d="M210 118l-24 22h48z" fill="#143240"/>
+          <path d="M170 154h80" stroke="#143240" stroke-width="8" stroke-linecap="round"/>
+          <path d="M178 154l-20 20" stroke="#143240" stroke-width="8" stroke-linecap="round"/>
+          <path d="M242 154l20 20" stroke="#143240" stroke-width="8" stroke-linecap="round"/>
+        `,
+        city: `
+          <rect x="150" y="92" width="32" height="82" fill="#21394a"/>
+          <rect x="188" y="70" width="38" height="104" fill="#2a4b5d"/>
+          <rect x="232" y="102" width="32" height="72" fill="#21394a"/>
+          <path d="M144 170c26-18 42-24 64-24s44 8 72 24" stroke="${config.accent}" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="176" cy="174" r="8" fill="#102632"/>
+          <circle cx="246" cy="174" r="8" fill="#102632"/>
+        `,
+        boat: `
+          <path d="M152 156h116c-18 20-32 30-58 30s-42-12-58-30z" fill="#0f3141"/>
+          <path d="M210 92v62" stroke="${config.accent}" stroke-width="5"/>
+          <path d="M214 96l44 28h-44z" fill="#e6fbff"/>
+          <path d="M206 104l-30 20h30z" fill="#8fd8e7"/>
+          <path d="M134 174c22 8 48 12 76 12s54-4 76-12" stroke="#89e4f5" stroke-width="5" fill="none" stroke-linecap="round"/>
+        `
+      };
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${config.skyTop}"/>
+              <stop offset="100%" stop-color="${config.skyBottom}"/>
+            </linearGradient>
+            <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0.04)"/>
+            </linearGradient>
+          </defs>
+          <rect width="420" height="250" fill="url(#sky)"/>
+          <circle cx="72" cy="58" r="30" fill="${config.accent}" opacity="0.9"/>
+          <path d="M0 175c56-18 104-26 147-22s92 24 139 20 83-26 134-24v101H0z" fill="rgba(10, 27, 38, 0.58)"/>
+          <path d="M0 190c50-12 88-16 126-10 38 6 78 19 118 18 40-1 88-18 176-11v63H0z" fill="url(#water)"/>
+          <text x="28" y="34" fill="rgba(255,255,255,0.82)" font-size="20" font-family="Georgia, serif">${config.title}</text>
+          ${scenes[config.scene]}
+        </svg>
+      `;
+
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    const carouselTrack = document.getElementById("carouselTrack");
+    const carouselDots = document.getElementById("carouselDots");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let currentIndex = 0;
+    let visibleCards = getVisibleCards();
+    let autoRotate = null;
+
+    function getVisibleCards() {
+      if (window.innerWidth <= 720) return 1;
+      if (window.innerWidth <= 1100) return 2;
+      return 3;
+    }
+
+    function pageCount() {
+      return Math.max(1, experiences.length - visibleCards + 1);
+    }
+
+    function renderCards() {
+      carouselTrack.innerHTML = experiences.map((item) => `
+        <article class="card">
+          <img class="card-image" src="${item.image}" alt="${item.title}">
+          <div class="card-body">
+            <span class="card-kicker">${item.kicker}</span>
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-copy">${item.copy}</p>
+            <div class="card-price">${item.price}</div>
+          </div>
+        </article>
+      `).join("");
+
+      carouselDots.innerHTML = Array.from({ length: pageCount() }, (_, index) => `
+        <button class="dot ${index === currentIndex ? "active" : ""}" type="button" aria-label="Go to slide ${index + 1}" data-index="${index}"></button>
+      `).join("");
+    }
+
+    function updateCarousel(animate = true) {
+      const firstCard = carouselTrack.querySelector(".card");
+      if (!firstCard) return;
+
+      carouselTrack.style.transition = animate
+        ? "transform 650ms cubic-bezier(0.22, 1, 0.36, 1)"
+        : "none";
+
+      const gap = parseFloat(window.getComputedStyle(carouselTrack).columnGap || window.getComputedStyle(carouselTrack).gap || 18);
+      const cardWidth = firstCard.getBoundingClientRect().width;
+      const offset = currentIndex * (cardWidth + gap);
+      carouselTrack.style.transform = `translateX(-${offset}px)`;
+
+      Array.from(carouselDots.children).forEach((dot, index) => {
+        dot.classList.toggle("active", index === currentIndex);
+      });
+    }
+
+    function move(direction) {
+      currentIndex = (currentIndex + direction + pageCount()) % pageCount();
+      updateCarousel();
+      restartAutoRotate();
+    }
+
+    function restartAutoRotate() {
+      window.clearInterval(autoRotate);
+      autoRotate = window.setInterval(() => {
+        currentIndex = (currentIndex + 1) % pageCount();
+        updateCarousel();
+      }, 4800);
+    }
+
+    function renderClock() {
+      const clock = document.getElementById("clock");
+      const formatter = new Intl.DateTimeFormat("en-US", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      clock.textContent = formatter.format(new Date());
+    }
+
+    prevBtn.addEventListener("click", () => move(-1));
+    nextBtn.addEventListener("click", () => move(1));
+
+    carouselDots.addEventListener("click", (event) => {
+      const target = event.target.closest(".dot");
+      if (!target) return;
+      currentIndex = Number(target.dataset.index);
+      updateCarousel();
+      restartAutoRotate();
+    });
+
+    window.addEventListener("resize", () => {
+      const nextVisibleCards = getVisibleCards();
+      if (nextVisibleCards !== visibleCards) {
+        visibleCards = nextVisibleCards;
+        currentIndex = Math.min(currentIndex, pageCount() - 1);
+        renderCards();
+      }
+      updateCarousel(false);
+    });
+
+    renderCards();
+    updateCarousel(false);
+    renderClock();
+    restartAutoRotate();
+    window.setInterval(renderClock, 1000);
+  </script>
+</body>
+</html>
