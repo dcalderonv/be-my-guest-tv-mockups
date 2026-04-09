@@ -28,7 +28,7 @@
     html,
     body {
       margin: 0;
-      min-height: 100%;
+      height: 100%;
       font-family: Georgia, "Times New Roman", serif;
       background:
         radial-gradient(circle at top left, rgba(116, 230, 222, 0.2), transparent 28%),
@@ -44,11 +44,12 @@
 
     .screen {
       position: relative;
-      min-height: 100vh;
-      padding: 48px 52px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      height: 100vh;
+      max-height: 100vh;
+      padding: clamp(22px, 2.6vh, 34px) clamp(24px, 2.8vw, 44px);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: clamp(14px, 1.8vh, 22px);
       isolation: isolate;
     }
 
@@ -127,15 +128,15 @@
     .header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
+      align-items: center;
+      gap: 18px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      padding: 14px 18px;
+      padding: 12px 16px;
       border: 1px solid var(--border);
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
@@ -162,7 +163,7 @@
     .time-pill {
       min-width: 220px;
       text-align: right;
-      padding: 18px 22px;
+      padding: 14px 18px;
       border-radius: 20px;
       background: var(--panel);
       border: 1px solid var(--border);
@@ -173,22 +174,23 @@
     .time-pill .label {
       display: block;
       color: var(--muted);
-      font-size: 0.74rem;
+      font-size: 0.68rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .time-pill .time {
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-size: clamp(1.45rem, 2.8vw, 2.2rem);
     }
 
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
-      gap: 32px;
-      align-items: center;
-      margin: 32px 0 20px;
+      gap: clamp(18px, 1.8vw, 26px);
+      align-items: stretch;
+      min-height: 0;
+      margin: 0;
     }
 
     .hero-card,
@@ -201,9 +203,12 @@
     }
 
     .hero-card {
-      padding: 38px 40px;
+      padding: clamp(24px, 2.6vh, 32px) clamp(24px, 2vw, 34px);
       position: relative;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .hero-card::before {
@@ -222,8 +227,8 @@
       color: var(--gold-soft);
       text-transform: uppercase;
       letter-spacing: 0.26em;
-      font-size: 0.74rem;
-      margin-bottom: 16px;
+      font-size: 0.68rem;
+      margin-bottom: 12px;
     }
 
     .eyebrow::before {
@@ -235,8 +240,8 @@
 
     h1 {
       margin: 0;
-      font-size: clamp(2.8rem, 6vw, 5.2rem);
-      line-height: 0.94;
+      font-size: clamp(2.35rem, 4.7vw, 4.4rem);
+      line-height: 0.96;
       font-weight: 600;
       letter-spacing: -0.04em;
     }
@@ -248,48 +253,49 @@
 
     .hero-copy {
       max-width: 60ch;
-      margin: 18px 0 28px;
-      font-size: 1.08rem;
-      line-height: 1.7;
+      margin: 14px 0 20px;
+      font-size: clamp(0.95rem, 1.4vw, 1.02rem);
+      line-height: 1.5;
       color: var(--muted);
     }
 
     .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 10px;
     }
 
     .meta-pill {
-      padding: 14px 18px;
+      padding: 12px 15px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      min-width: 170px;
+      min-width: 155px;
     }
 
     .meta-pill .meta-label {
       display: block;
       color: var(--muted);
-      font-size: 0.74rem;
+      font-size: 0.66rem;
       text-transform: uppercase;
       letter-spacing: 0.18em;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .meta-pill strong {
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: 600;
     }
 
     .highlights {
-      padding: 28px;
+      padding: clamp(18px, 2vh, 24px);
       display: grid;
-      gap: 16px;
+      gap: 12px;
+      align-content: center;
     }
 
     .feature {
-      padding: 18px 20px;
+      padding: 15px 17px;
       border-radius: 20px;
       background: var(--panel-strong);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -309,29 +315,30 @@
 
     .feature .title {
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       color: var(--gold-soft);
       text-transform: uppercase;
       letter-spacing: 0.18em;
-      font-size: 0.72rem;
+      font-size: 0.64rem;
     }
 
     .feature strong {
       display: block;
-      margin-bottom: 8px;
-      font-size: 1.18rem;
+      margin-bottom: 6px;
+      font-size: 1.02rem;
       font-weight: 600;
     }
 
     .feature span {
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.42;
+      font-size: 0.92rem;
     }
 
     .carousel-shell {
-      margin-top: 24px;
-      padding: 24px;
-      border-radius: 30px;
+      margin-top: 0;
+      padding: clamp(16px, 1.9vh, 22px);
+      border-radius: 26px;
       background: rgba(3, 12, 17, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: var(--shadow);
@@ -343,11 +350,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .carousel-title {
-      font-size: 1.15rem;
+      font-size: 1rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold-soft);
@@ -355,8 +362,8 @@
 
     .carousel-subtitle {
       color: var(--muted);
-      font-size: 0.96rem;
-      margin-top: 6px;
+      font-size: 0.88rem;
+      margin-top: 4px;
     }
 
     .carousel-controls {
@@ -365,8 +372,8 @@
     }
 
     .carousel-btn {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border: 0;
       border-radius: 50%;
       cursor: pointer;
@@ -389,13 +396,13 @@
 
     .carousel-track {
       display: flex;
-      gap: 18px;
+      gap: 14px;
       transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
     .card {
-      min-width: calc((100% - 36px) / 3);
+      min-width: calc((100% - 28px) / 3);
       border-radius: var(--radius-lg);
       overflow: hidden;
       background: rgba(255, 255, 255, 0.06);
@@ -412,28 +419,28 @@
 
     .card-image {
       width: 100%;
-      height: 190px;
+      height: clamp(112px, 14vh, 152px);
       object-fit: cover;
       display: block;
       background: #17303c;
     }
 
     .card-body {
-      padding: 18px 18px 20px;
+      padding: 14px 14px 16px;
       display: grid;
-      gap: 10px;
+      gap: 8px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.16));
     }
 
     .card-kicker {
-      font-size: 0.7rem;
+      font-size: 0.62rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold-soft);
     }
 
     .card-title {
-      font-size: 1.28rem;
+      font-size: 1.08rem;
       margin: 0;
       font-weight: 600;
     }
@@ -441,8 +448,9 @@
     .card-copy {
       margin: 0;
       color: var(--muted);
-      line-height: 1.55;
-      min-height: 3.1em;
+      line-height: 1.4;
+      min-height: 2.8em;
+      font-size: 0.9rem;
     }
 
     .card-price {
@@ -450,19 +458,43 @@
       align-items: center;
       gap: 8px;
       width: fit-content;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 999px;
       background: rgba(247, 213, 141, 0.12);
       color: var(--gold-soft);
       border: 1px solid rgba(247, 213, 141, 0.18);
-      font-size: 0.92rem;
+      font-size: 0.82rem;
     }
 
     .carousel-dots {
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 12px;
+    }
+
+    @media (max-height: 1080px) and (min-width: 1101px) {
+      .hero-card {
+        padding: 22px 26px;
+      }
+
+      h1 {
+        font-size: clamp(2.15rem, 4.1vw, 3.9rem);
+      }
+
+      .hero-copy {
+        margin: 12px 0 16px;
+        font-size: 0.92rem;
+      }
+
+      .feature span,
+      .card-copy {
+        font-size: 0.86rem;
+      }
+
+      .card-image {
+        height: 118px;
+      }
     }
 
     .dot {
@@ -483,7 +515,13 @@
 
     @media (max-width: 1100px) {
       .screen {
+        height: auto;
+        max-height: none;
+        min-height: 100vh;
         padding: 34px 24px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
       }
 
       .hero {
@@ -491,7 +529,7 @@
       }
 
       .card {
-        min-width: calc((100% - 18px) / 2);
+        min-width: calc((100% - 14px) / 2);
       }
     }
 
@@ -578,8 +616,8 @@
       <section class="hero-card">
         <div class="eyebrow">Welcome Aboard</div>
         <h1>
-          Room <span class="guest">574</span><br>
-          prepared for <span class="guest">Nachín Bolocco</span>
+          Room <span class="guest">1208</span><br>
+          prepared for <span class="guest">Isabella Marlowe</span>
         </h1>
         <p class="hero-copy">
           Your suite is ready. Unwind, explore the city, and enjoy a curated collection of private tours,
