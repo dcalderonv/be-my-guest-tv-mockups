@@ -19,6 +19,7 @@
       --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
       --radius-xl: 28px;
       --radius-lg: 22px;
+      --tv-scale: 0.67;
     }
 
     * {
@@ -44,13 +45,16 @@
 
     .screen {
       position: relative;
-      height: 100vh;
-      max-height: 100vh;
+      width: calc(100vw / var(--tv-scale));
+      height: calc(100vh / var(--tv-scale));
+      max-height: calc(100vh / var(--tv-scale));
       padding: clamp(22px, 2.6vh, 34px) clamp(24px, 2.8vw, 44px);
       display: grid;
       grid-template-rows: auto minmax(0, 1fr) auto;
       gap: clamp(14px, 1.8vh, 22px);
       isolation: isolate;
+      transform: scale(var(--tv-scale));
+      transform-origin: top left;
     }
 
     .bg-layer,
@@ -514,14 +518,20 @@
     }
 
     @media (max-width: 1100px) {
+      :root {
+        --tv-scale: 1;
+      }
+
       .screen {
         height: auto;
+        width: auto;
         max-height: none;
         min-height: 100vh;
         padding: 34px 24px 26px;
         display: flex;
         flex-direction: column;
         gap: 20px;
+        transform: none;
       }
 
       .hero {
